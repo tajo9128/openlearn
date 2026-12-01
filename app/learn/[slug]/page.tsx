@@ -83,6 +83,7 @@ function htmlToSections(html: string): { heading: string; paragraphs: string[] }
 
 function stripTags(html: string): string {
   return html
+    .replace(/<(style|script)[\s\S]*?<\/>/gi, '')
     .replace(/<pre[\s\S]*?<\/pre>/gi, '')
     .replace(/<[^>]*>/g, ' ')
     .replace(/\s+/g, ' ')
@@ -97,12 +98,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!data) return { title: 'Topic | BioDockify Learn' };
 
   // Keep the title under ~60 characters so it never truncates in search results
+  // (the root layout template appends '| BioDockify Learn')
   const baseTitle = data.lesson.title;
-  const suffix = ' | BioDockify';
   const title =
     baseTitle.length > 52
-      ? `${baseTitle.slice(0, 52).replace(/\s+\S*$/, '').trim()}…${suffix}`
-      : `${baseTitle} — Explained Simply${suffix}`;
+      ? `${baseTitle.slice(0, 52).replace(/\s+\S*$/, '').trim()}…`
+      : `${baseTitle} — Explained Simply`;
 
   // Description between 70 and 155 chars: use content, then course context, then a fixed fallback
   const contentDesc = stripTags(data.lesson.content || '').replace(/\s+/g, ' ').trim();
