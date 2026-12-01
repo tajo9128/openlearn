@@ -95,15 +95,43 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!lessonId) return { title: 'Topic | BioDockify Learn' };
   const data = await getData(lessonId);
   if (!data) return { title: 'Topic | BioDockify Learn' };
-  const title = `${data.lesson.title} — Explained Simply | BioDockify Learn`;
-  const description =
-    stripTags(data.lesson.content || '').slice(0, 155) ||
-    'Learn this topic free with an AI-narrated lesson on BioDockify Learn.';
+
+  // Keep the title under ~60 characters so it never truncates in search results
+  const baseTitle = data.lesson.title;
+  const suffix = ' | BioDockify';
+  const title =
+    baseTitle.length > 52
+      ? `${baseTitle.slice(0, 52).replace(/\s+\S*$/, '').trim()}…${suffix}`
+      : `${baseTitle} — Explained Simply${suffix}`;
+
+  // Description between 70 and 155 chars: use content, then course context, then a fixed fallback
+  const contentDesc = stripTags(data.lesson.content || '').replace(/\s+/g, ' ').trim();
+  let description =
+    contentDesc.length >= 70
+      ? contentDesc.slice(0, 152).replace(/\s+\S*$/, '')
+      : `Free lesson: ${baseTitle}. Part of the ${data.course.title} course — AI-narrated, with practical examples, quizzes and a completion certificate.`;
+  if (description.length < 70) {
+    description = `${description} Learn free on BioDockify Learn.`;
+  }
+
   return {
     title,
     description,
     alternates: { canonical: `${BASE}/learn/${slug}` },
-    openGraph: { title, description, url: `${BASE}/learn/${slug}`, type: 'article' },
+    openGraph: {
+      title,
+      description,
+      url: `${BASE}/learn/${slug}`,
+      type: 'article',
+      siteName: 'BioDockify Learn',
+      images: [{ url: `${BASE}/logo-horizontal.png`, width: 1000, height: 320, alt: 'BioDockify Learn' }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [`${BASE}/logo-horizontal.png`],
+    },
   };
 }
 
@@ -193,8 +221,16 @@ export default async function LearnTopicPage({ params }: { params: Promise<{ slu
               '@type': 'Article',
               headline: lesson.title,
               description: intro || undefined,
-              author: { '@type': 'Organization', name: 'BioDockify Learn' },
-              publisher: { '@type': 'Organization', name: 'BioDockify Learn' },
+              author: { '@type': 'Organization', name: 'BioDockify Learn', url: BASE },
+              publisher: {
+                '@type': 'Organization',
+                name: 'BioDockify Learn',
+                url: BASE,
+                logo: { '@type': 'ImageObject', url: `${BASE}/logo-horizontal.png` },
+              },
+              image: `${BASE}/logo-horizontal.png`,
+              datePublished: '2026-01-01',
+              dateModified: '2026-01-01',
               isPartOf: { '@type': 'Course', name: course.title, url: `${BASE}/courses/${course.id}` },
               mainEntityOfPage: `${BASE}/learn/${slug}`,
             }),

@@ -1,5 +1,6 @@
 'use client'
 import { getUserId } from '@/lib/learning/get-user-id';
+import { slugForLesson } from '@/lib/learning/lesson-slug';
 ;
 
 import { useState, useEffect } from 'react';
@@ -220,11 +221,15 @@ export default function CourseDetailPage() {
                           return (
                             <Link
                               key={lesson.id}
-                              href={enrolled ? `/courses/${id}/lessons/${lesson.id}` : '#'}
+                              href={
+                                enrolled
+                                  ? `/courses/${id}/lessons/${lesson.id}`
+                                  : `/learn/${slugForLesson(lesson.title, lesson.id)}`
+                              }
                               className={`flex items-center gap-3 px-4 py-2.5 pl-12 text-sm transition-colors ${
                                 enrolled
                                   ? 'hover:bg-neutral-100 dark:hover:bg-neutral-700 cursor-pointer'
-                                  : 'opacity-50 cursor-not-allowed'
+                                  : 'hover:bg-neutral-100 dark:hover:bg-neutral-700 cursor-pointer'
                               }`}
                             >
                               {status === 'completed' ? (
