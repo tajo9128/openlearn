@@ -83,7 +83,7 @@ function htmlToSections(html: string): { heading: string; paragraphs: string[] }
 
 function stripTags(html: string): string {
   return html
-    .replace(/<(style|script)[\s\S]*?<\/>/gi, '')
+    .replace(/<(style|script)[\s\S]*?<\/\1>/gi, '')
     .replace(/<pre[\s\S]*?<\/pre>/gi, '')
     .replace(/<[^>]*>/g, ' ')
     .replace(/\s+/g, ' ')
