@@ -106,7 +106,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   // The root template appends "| BioDockify" (13 chars) — keep the full
   // rendered title at ~65 chars so it never truncates in search results.
   const baseTitle = data.lesson.title;
-  const title = baseTitle.length > 52 ? baseTitle.slice(0, 52).replace(/\s+\S*$/, '').trim() : baseTitle;
+  const title =
+    baseTitle.length > 52
+      ? baseTitle.slice(0, 52).replace(/\s+\S*$/, '').replace(/[\s&,:;—|-]+$/, '').trim()
+      : baseTitle;
 
   // Description between 70 and 150 chars: use content, then course context
   const contentDesc = stripTags(data.lesson.content || '').replace(/\s+/g, ' ').trim();

@@ -79,7 +79,7 @@ export async function generateMetadata({ params }: { params: Promise<{ track: st
   // Root template appends "| BioDockify" (13 chars) — keep full title <= ~65 chars.
   const title =
     t.headline.length > 52
-      ? `${t.headline.slice(0, 52).replace(/\s+\S*$/, '').trim()}`
+      ? t.headline.slice(0, 52).replace(/\s+\S*$/, '').replace(/[\s&,:;—|-]+$/, '').trim()
       : t.headline;
   const description = t.intro.length > 150 ? `${t.intro.slice(0, 150).replace(/\s+\S*$/, '').trim()}` : t.intro;
   return {

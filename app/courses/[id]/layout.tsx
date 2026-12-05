@@ -65,16 +65,20 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   if (!course) {
     return { title: 'Course Not Found' };
   }
-  // Root template appends "| BioDockify" (13 chars) — keep full title <= ~65 chars.
+  // Full rendered title (with suffix) must stay <= ~67 chars for SERPs.
   const baseTitle =
-    course.title.length > 51 ? course.title.slice(0, 51).replace(/\s+\S*$/, '').trim() : course.title;
-  const title = `${baseTitle} — Free Course`;
+    course.title.length > 40
+      ? course.title.slice(0, 40).replace(/\s+\S*$/, '').replace(/[\s&,:;—|-]+$/, '').trim()
+      : course.title;
+  const title = `${baseTitle} — Free Course | BioDockify`;
   const description = clampDesc(
     (course.description || 'Learn with AI-narrated video lessons, hands-on practice and a certificate.') +
       ' Free course on BioDockify Learn.',
   );
   return {
-    title,
+    // absolute: the root template does not reliably apply to this nested
+    // layout's generateMetadata — build the full title here instead.
+    title: { absolute: title },
     description,
     alternates: { canonical: `${BASE}/courses/${course.id}` },
     openGraph: {
