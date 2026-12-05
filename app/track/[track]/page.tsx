@@ -75,13 +75,18 @@ async function coursesForTrack(categories: string[]): Promise<CourseRow[]> {
 export async function generateMetadata({ params }: { params: Promise<{ track: string }> }): Promise<Metadata> {
   const { track } = await params;
   const t = TRACKS[track];
-  if (!t) return { title: 'Track | BioDockify Learn' };
-  const title = `${t.headline} | Free Courses — BioDockify Learn`;
+  if (!t) return { title: 'Course Track' };
+  // Root template appends "| BioDockify" (13 chars) — keep full title <= ~65 chars.
+  const title =
+    t.headline.length > 52
+      ? `${t.headline.slice(0, 52).replace(/\s+\S*$/, '').trim()}`
+      : t.headline;
+  const description = t.intro.length > 150 ? `${t.intro.slice(0, 150).replace(/\s+\S*$/, '').trim()}` : t.intro;
   return {
     title,
-    description: t.intro.slice(0, 155),
+    description,
     alternates: { canonical: `${BASE}/track/${track}` },
-    openGraph: { title, description: t.intro.slice(0, 155), url: `${BASE}/track/${track}` },
+    openGraph: { title, description, url: `${BASE}/track/${track}` },
   };
 }
 

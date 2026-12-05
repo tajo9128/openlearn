@@ -6,9 +6,9 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'B Pharmacy Python Notes PDF Free Download | BP-101T Complete Book (All 5 Units)',
+  title: 'B Pharmacy Python Notes PDF Free Download (BP-101T)',
   description:
-    'Free B.Pharmacy Python notes PDF download (BP-101T) — PCI syllabus, all 5 units. Python for Pharmaceutical Sciences complete book free PDF. Notes by Dr. Tajuddin. Get the free Python book for B.Pharm 1st semester.',
+    'Free B.Pharm Python notes PDF (BP-101T) — all 5 units, PCI syllabus, by Dr. Tajuddin. Complete Python for Pharmaceutical Sciences book free.',
   keywords: [
     'b pharmacy python notes',
     'b pharm python notes pdf',

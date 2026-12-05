@@ -15,9 +15,9 @@ const TRACKS: Record<string, string> = {
 };
 
 export const metadata: Metadata = {
-  title: 'Course Catalog — All Free AI-Narrated Courses | BioDockify Learn',
+  title: 'Course Catalog — All Free AI-Narrated Courses',
   description:
-    'Browse every free course on BioDockify Learn: Python, data science, AI/ML, LLM engineering, pharmacology, drug discovery, bioinformatics and healthcare AI. AI-narrated video lessons with certificates.',
+    'Browse every free course: Python, data science, AI/ML, LLM engineering, pharmacology, drug discovery, bioinformatics and healthcare AI, with certificates.',
   alternates: { canonical: `${BASE}/catalog` },
 };
 

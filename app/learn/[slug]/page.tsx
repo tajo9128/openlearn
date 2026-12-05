@@ -90,29 +90,32 @@ function stripTags(html: string): string {
     .trim();
 }
 
+/** Trim a description string to <= `max` chars on a word boundary. */
+function clampDesc(s: string, max = 150): string {
+  const t = s.replace(/\s+/g, ' ').trim();
+  return t.length <= max ? t : `${t.slice(0, max).replace(/\s+\S*$/, '').trim()}`;
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const lessonId = lessonIdFromSlug(slug);
-  if (!lessonId) return { title: 'Topic | BioDockify Learn' };
+  if (!lessonId) return { title: 'Topic' };
   const data = await getData(lessonId);
-  if (!data) return { title: 'Topic | BioDockify Learn' };
+  if (!data) return { title: 'Topic' };
 
-  // Keep the title under ~60 characters so it never truncates in search results
-  // (the root layout template appends '| BioDockify Learn')
+  // The root template appends "| BioDockify" (13 chars) — keep the full
+  // rendered title at ~65 chars so it never truncates in search results.
   const baseTitle = data.lesson.title;
-  const title =
-    baseTitle.length > 52
-      ? `${baseTitle.slice(0, 52).replace(/\s+\S*$/, '').trim()}…`
-      : `${baseTitle} — Explained Simply`;
+  const title = baseTitle.length > 52 ? baseTitle.slice(0, 52).replace(/\s+\S*$/, '').trim() : baseTitle;
 
-  // Description between 70 and 155 chars: use content, then course context, then a fixed fallback
+  // Description between 70 and 150 chars: use content, then course context
   const contentDesc = stripTags(data.lesson.content || '').replace(/\s+/g, ' ').trim();
   let description =
     contentDesc.length >= 70
-      ? contentDesc.slice(0, 152).replace(/\s+\S*$/, '')
-      : `Free lesson: ${baseTitle}. Part of the ${data.course.title} course — AI-narrated, with practical examples, quizzes and a completion certificate.`;
+      ? clampDesc(contentDesc)
+      : `Free lesson: ${baseTitle}. Part of the ${data.course.title} course — AI-narrated, with examples, quizzes and a free certificate.`;
   if (description.length < 70) {
-    description = `${description} Learn free on BioDockify Learn.`;
+    description = clampDesc(`${description} Learn free on BioDockify Learn.`);
   }
 
   return {

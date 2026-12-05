@@ -16,6 +16,12 @@ const HEADERS = () => ({
   Authorization: `Bearer ${process.env.SUPABASE_ANON_KEY || ''}`,
 });
 
+/** Trim a description string to <= `max` chars on a word boundary. */
+function clampDesc(s: string, max = 150): string {
+  const t = s.replace(/\s+/g, ' ').trim();
+  return t.length <= max ? t : `${t.slice(0, max).replace(/\s+\S*$/, '').trim()}`;
+}
+
 async function courseMeta(id: string): Promise<CourseRow | null> {
   try {
     const res = await fetch(
@@ -57,12 +63,16 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const { id } = await params;
   const course = await courseMeta(id);
   if (!course) {
-    return { title: 'Course | BioDockify Learn' };
+    return { title: 'Course Not Found' };
   }
-  const title = `${course.title} — Free AI-Narrated Course | BioDockify Learn`;
-  const description =
+  // Root template appends "| BioDockify" (13 chars) — keep full title <= ~65 chars.
+  const baseTitle =
+    course.title.length > 51 ? course.title.slice(0, 51).replace(/\s+\S*$/, '').trim() : course.title;
+  const title = `${baseTitle} — Free Course`;
+  const description = clampDesc(
     (course.description || 'Learn with AI-narrated video lessons, hands-on practice and a certificate.') +
-    ' Free course on BioDockify Learn.';
+      ' Free course on BioDockify Learn.',
+  );
   return {
     title,
     description,

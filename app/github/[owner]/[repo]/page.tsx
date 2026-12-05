@@ -188,12 +188,12 @@ Make it interactive with quizzes and code examples. Target audience: developers 
               )}
             </button>
 
-            {/* Practice with Workspace */}
+            {/* Practice alongside the free courses */}
             <Link
-              href="/workspace"
+              href="/courses"
               className="flex items-center gap-2 px-5 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm font-medium"
             >
-              <FlaskConical className="w-4 h-4" /> Practice in Workspace
+              <FlaskConical className="w-4 h-4" /> Practice with Free Courses
             </Link>
           </div>
         </div>

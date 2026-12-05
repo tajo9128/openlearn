@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Free Pharmaceutical Courses Online — AI Video Lessons & Certificates | BioDockify',
+  title: 'Free Pharmaceutical Courses — AI Video Lessons',
   description:
-    'Learn pharma research free: Python programming, molecular docking, drug discovery, pharmacology and AI — interactive AI-narrated video courses with quizzes and free certificates for pharmacy students.',
+    'Learn pharma research free: Python, molecular docking, drug discovery, pharmacology and AI. AI-narrated video courses with quizzes and free certificates.',
   keywords: [
     'free pharmaceutical courses',
     'pharmacy courses online free',

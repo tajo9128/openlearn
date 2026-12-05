@@ -15,6 +15,15 @@ const nextConfig: NextConfig = {
   experimental: {
     proxyClientMaxBodySize: '200mb',
   },
+  async redirects() {
+    return [
+      // /workspace was removed (2026-11): send old links to the course list.
+      { source: '/workspace', destination: '/courses', permanent: true },
+      // Legacy short auth URLs -> real /auth routes
+      { source: '/login', destination: '/auth/login', permanent: true },
+      { source: '/signup', destination: '/auth/signup', permanent: true },
+    ];
+  },
   async rewrites() {
     return [
       {

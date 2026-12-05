@@ -10,8 +10,19 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        // Private app areas: personalized dashboards/auth flows stay out of the index
-        disallow: ['/dashboard', '/auth/', '/api/', '/admin', '/settings', '/profile'],
+        // Private app areas + author-only tooling: stay out of the index
+        disallow: [
+          '/dashboard',
+          '/auth/',
+          '/api/',
+          '/admin',
+          '/settings',
+          '/profile',
+          '/editor',
+          '/eval',
+          '/classroom',
+          '/generation-preview',
+        ],
       },
     ],
     sitemap: `${BASE}/sitemap.xml`,

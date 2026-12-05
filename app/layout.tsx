@@ -21,11 +21,12 @@ const inter = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: 'BioDockify Learn — Free AI-Narrated Pharmacy Courses, Python Notes & Certificates',
-    template: '%s | BioDockify Learn',
+    default: 'BioDockify Learn — Free AI Pharmacy Courses & Python Notes',
+    template: '%s | BioDockify',
   },
   description:
-    'Free pharmacy education platform: 21 AI-narrated video courses (molecular docking, drug discovery, pharmacology, Python for pharmacy), free B.Pharm notes PDF downloads, practice exercises and certificates.',
+    'Free AI-narrated pharmacy courses, B.Pharm Python notes PDFs and completion certificates — learn drug discovery, docking, Python and pharmacology free.',
+  alternates: { canonical: 'https://learn.biodockify.com' },
   keywords: [
     'pharmacy education platform',
     'AI-narrated pharmacy courses',
