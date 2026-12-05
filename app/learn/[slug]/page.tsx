@@ -113,7 +113,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   let description =
     contentDesc.length >= 70
       ? clampDesc(contentDesc)
-      : `Free lesson: ${baseTitle}. Part of the ${data.course.title} course — AI-narrated, with examples, quizzes and a free certificate.`;
+      : clampDesc(
+          `Free lesson: ${baseTitle}. Part of the ${data.course.title} course — AI-narrated, with examples, quizzes and a free certificate.`,
+        );
   if (description.length < 70) {
     description = clampDesc(`${description} Learn free on BioDockify Learn.`);
   }
