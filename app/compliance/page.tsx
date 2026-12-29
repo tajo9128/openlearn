@@ -47,9 +47,10 @@ export default function CompliancePage() {
     <div className="min-h-screen bg-neutral-50 dark:bg-neutral-950">
       <div className="bg-white dark:bg-neutral-900 border-b border-neutral-200 dark:border-neutral-800">
         <div className="max-w-7xl mx-auto px-4 py-6">
-          <h1 className="flex items-center gap-2 text-2xl font-bold text-neutral-900 dark:text-white">
+          {/* Crawlable h1 is the sr-only one in the server layout. */}
+          <p className="flex items-center gap-2 text-2xl font-bold text-neutral-900 dark:text-white">
             <Shield className="w-6 h-6 text-emerald-600" /> Compliance Dashboard
-          </h1>
+          </p>
           <p className="text-neutral-500 dark:text-neutral-400 mt-1">
             Track training compliance and recertification status
           </p>

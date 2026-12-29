@@ -13,9 +13,17 @@ type LessonRow = {
   content: string | null;
   duration_minutes: number | null;
   course_id: string;
+  // embedded via the lessons.course_id → courses FK (single round trip);
+  // PostgREST returns a single object for to-one embeds
+  learning_courses?: CourseRow | CourseRow[];
 };
 
-type CourseRow = { id: string; title: string; is_published: boolean | null };
+type CourseRow = {
+  id: string;
+  title: string;
+  description: string | null;
+  is_published: boolean | null;
+};
 
 const HEADERS = () => ({
   apikey: process.env.SUPABASE_ANON_KEY || '',
@@ -39,20 +47,19 @@ export function slugForLesson(title: string, id: string): string {
 
 async function getData(lessonId: string) {
   try {
+    // One PostgREST call: lesson + its course via the embedded FK relationship
+    // (was two sequential fetches — the main cause of slow lesson pages).
     const res = await fetch(
-      `${process.env.SUPABASE_URL}/rest/v1/learning_lessons?id=eq.${lessonId}&select=id,title,content,duration_minutes,course_id`,
+      `${process.env.SUPABASE_URL}/rest/v1/learning_lessons?id=eq.${lessonId}&select=id,title,content,duration_minutes,course_id,learning_courses(id,title,description,is_published)`,
       { headers: HEADERS(), next: { revalidate: 86400 } },
     );
     if (!res.ok) return null;
     const rows = (await res.json()) as LessonRow[];
     const lesson = rows[0];
     if (!lesson) return null;
-    const cres = await fetch(
-      `${process.env.SUPABASE_URL}/rest/v1/learning_courses?id=eq.${lesson.course_id}&select=id,title,is_published`,
-      { headers: HEADERS(), next: { revalidate: 86400 } },
-    );
-    const courseRows = (await cres.json()) as CourseRow[];
-    const course = courseRows[0];
+    const course = Array.isArray(lesson.learning_courses)
+      ? lesson.learning_courses[0]
+      : lesson.learning_courses;
     if (!course || !course.is_published) return null;
     return { lesson, course };
   } catch {
@@ -240,7 +247,17 @@ export default async function LearnTopicPage({ params }: { params: Promise<{ slu
               image: `${BASE}/logo-horizontal.png`,
               datePublished: '2026-01-01',
               dateModified: '2026-01-01',
-              isPartOf: { '@type': 'Course', name: course.title, url: `${BASE}/courses/${course.id}` },
+              // Complete Course node: rich-results validators require
+              // description + provider on a typed Course entity.
+              isPartOf: {
+                '@type': 'Course',
+                name: course.title,
+                description:
+                  (course.description || 'AI-narrated course with hands-on practice.')
+                    .slice(0, 300) || 'AI-narrated course.',
+                provider: { '@type': 'Organization', name: 'BioDockify Learn', url: BASE },
+                url: `${BASE}/courses/${course.id}`,
+              },
               mainEntityOfPage: `${BASE}/learn/${slug}`,
             }),
           }}

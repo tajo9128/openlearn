@@ -52,7 +52,8 @@ export default function CohortsPage() {
         <div className="max-w-7xl mx-auto px-4 py-6">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-2xl font-bold text-neutral-900 dark:text-white">Training Programs</h1>
+              {/* Crawlable h1 is the sr-only one in the server layout. */}
+              <p className="text-2xl font-bold text-neutral-900 dark:text-white">Training Programs</p>
               <p className="text-neutral-500 dark:text-neutral-400 mt-1">
                 Manage cohorts, track goals, and monitor recertification
               </p>

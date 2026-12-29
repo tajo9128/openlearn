@@ -42,7 +42,34 @@ export const metadata: Metadata = {
     siteName: 'BioDockify Learn',
     type: 'website',
     url: 'https://learn.biodockify.com',
+    // Inherited by every page that doesn't define its own og:image
+    images: [
+      {
+        url: 'https://learn.biodockify.com/logo-horizontal.png',
+        width: 1000,
+        height: 320,
+        alt: 'BioDockify Learn',
+      },
+    ],
   },
+  twitter: {
+    card: 'summary_large_image',
+    images: ['https://learn.biodockify.com/logo-horizontal.png'],
+  },
+};
+
+const BASE = 'https://learn.biodockify.com';
+
+const organizationLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'BioDockify',
+  alternateName: 'BioDockify Learn',
+  url: 'https://www.biodockify.com',
+  logo: 'https://learn.biodockify.com/logo-horizontal.png',
+  sameAs: ['https://www.biodockify.com'],
+  description:
+    'BioDockify builds free AI-powered pharmaceutical education tools and courses for pharmacy students.',
 };
 
 export default function RootLayout({
@@ -56,6 +83,10 @@ export default function RootLayout({
         className={`${GeistSans.variable} ${GeistMono.variable} antialiased`}
         suppressHydrationWarning
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd) }}
+        />
         <ThemeProvider>
           <I18nProvider>
             <ServerProvidersInit />

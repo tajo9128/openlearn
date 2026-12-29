@@ -19,6 +19,7 @@ export const metadata: Metadata = {
   description:
     'Browse every free course: Python, data science, AI/ML, LLM engineering, pharmacology, drug discovery, bioinformatics and healthcare AI, with certificates.',
   alternates: { canonical: `${BASE}/catalog` },
+  openGraph: { url: `${BASE}/catalog` },
 };
 
 async function allCourses(): Promise<CourseRow[]> {
@@ -45,9 +46,23 @@ export default async function CatalogPage() {
     byTrack.set(key, [...(byTrack.get(key) || []), c]);
   }
   const orderedKeys = [...byTrack.keys()].sort((a, b) => (byTrack.get(b)!.length - byTrack.get(a)!.length));
+  // ItemList of all courses — expected schema for a category/catalog page
+  const itemListLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'BioDockify Learn Course Catalog',
+    numberOfItems: courses.length,
+    itemListElement: courses.map((c, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: `${BASE}/courses/${c.id}`,
+      name: c.title,
+    })),
+  };
 
   return (
     <main className="min-h-screen bg-neutral-950 text-neutral-100">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListLd) }} />
       <div className="max-w-5xl mx-auto px-4 py-12">
         <h1 className="text-4xl font-bold mb-3">Course Catalog</h1>
         <p className="text-neutral-400 mb-10">

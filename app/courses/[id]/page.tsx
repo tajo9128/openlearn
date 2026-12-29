@@ -97,7 +97,9 @@ export default function CourseDetailPage() {
                   {course.difficulty}
                 </span>
               </div>
-              <h1 className="text-3xl font-bold mb-3">{course.title}</h1>
+              {/* The crawlable h1 is the sr-only one in the server layout —
+                  keep this visual title a <p> so the page has one h1. */}
+              <p className="text-3xl font-bold mb-3">{course.title}</p>
               <p className="text-emerald-100 mb-6 max-w-2xl">{course.description}</p>
               <div className="flex items-center gap-6 text-sm text-emerald-100">
                 <span className="flex items-center gap-1">

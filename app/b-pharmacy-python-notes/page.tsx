@@ -226,6 +226,24 @@ export default function BPharmacyPythonNotesPage() {
         ],
       },
       {
+        '@type': 'Article',
+        '@id': 'https://learn.biodockify.com/b-pharmacy-python-notes#article',
+        headline: 'B Pharmacy Python Notes PDF Free Download (BP-101T)',
+        description:
+          'Free B.Pharm Python notes PDF (BP-101T) — all 5 units, PCI syllabus, by Dr. Tajuddin.',
+        author: { '@type': 'Person', name: 'Dr. Tajuddin' },
+        publisher: {
+          '@type': 'Organization',
+          name: 'BioDockify Learn',
+          url: 'https://learn.biodockify.com',
+          logo: { '@type': 'ImageObject', url: 'https://learn.biodockify.com/logo-horizontal.png' },
+        },
+        image: 'https://learn.biodockify.com/logo-horizontal.png',
+        datePublished: '2026-11-20',
+        dateModified: '2026-12-29',
+        mainEntityOfPage: 'https://learn.biodockify.com/b-pharmacy-python-notes',
+      },
+      {
         '@type': 'Book',
         '@id': 'https://learn.biodockify.com/b-pharmacy-python-notes#book',
         name: 'Python for Pharmacists — BP-101T Complete Notes (All 5 Units)',

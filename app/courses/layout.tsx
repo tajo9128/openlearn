@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: 'https://learn.biodockify.com/courses' },
   openGraph: {
-    title: 'Free Pharmaceutical Courses — AI-Narrated Video Lessons | BioDockify Learn',
+    title: 'Free Pharmaceutical Courses — AI-Narrated Video Lessons',
     description:
       '21 free courses: Python for pharmacy, molecular docking, drug discovery, pharmacology, AI. Interactive video lessons with certificates.',
     url: 'https://learn.biodockify.com/courses',

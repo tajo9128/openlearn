@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { slugForLesson } from '@/lib/learning/lesson-slug';
 
 const BASE = 'https://learn.biodockify.com';
 
@@ -10,6 +11,8 @@ type CourseRow = {
   category: string | null;
   updated_at?: string | null;
 };
+
+type LessonLinkRow = { id: string; title: string };
 
 const HEADERS = () => ({
   apikey: process.env.SUPABASE_ANON_KEY || '',
@@ -59,6 +62,21 @@ async function relatedCourses(course: CourseRow): Promise<CourseRow[]> {
   }
 }
 
+/** All lessons of a course — server-rendered links so every lesson page has an
+ *  incoming internal link (crawlers don't execute the client course page). */
+async function courseLessons(courseId: string): Promise<LessonLinkRow[]> {
+  try {
+    const res = await fetch(
+      `${process.env.SUPABASE_URL}/rest/v1/learning_lessons?course_id=eq.${courseId}&select=id,title&order=created_at.asc&limit=300`,
+      { headers: HEADERS(), next: { revalidate: 3600 } },
+    );
+    if (!res.ok) return [];
+    return (await res.json()) as LessonLinkRow[];
+  } catch {
+    return [];
+  }
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
   const course = await courseMeta(id);
@@ -96,7 +114,9 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 export default async function CourseLayout({ children, params }: { children: React.ReactNode; params: Promise<{ id: string }> }) {
   const { id } = await params;
   const course = await courseMeta(id);
-  const related = course ? await relatedCourses(course) : [];
+  const [lessons, related] = course
+    ? await Promise.all([courseLessons(course.id), relatedCourses(course)])
+    : [[], []];
   const jsonLd = course
     ? {
         '@context': 'https://schema.org',
@@ -105,6 +125,14 @@ export default async function CourseLayout({ children, params }: { children: Rea
         description: course.description || 'AI-narrated course with hands-on practice.',
         provider: { '@type': 'Organization', name: 'BioDockify Learn', url: BASE },
         url: `${BASE}/courses/${course.id}`,
+        // Free enrollment offer — satisfies product-page checks
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'INR',
+          availability: 'https://schema.org/InStock',
+          category: 'Free enrollment',
+        },
       }
     : null;
   const breadcrumbLd = course
@@ -128,7 +156,7 @@ export default async function CourseLayout({ children, params }: { children: Rea
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       ) : null}
       {children}
-      {course && related.length > 0 ? (
+      {course ? (
         <section className="max-w-5xl mx-auto px-4 pb-16">
           <nav className="text-sm text-neutral-400 mb-3">
             <Link href="/" className="hover:text-emerald-400">Home</Link>
@@ -137,21 +165,47 @@ export default async function CourseLayout({ children, params }: { children: Rea
             <span className="mx-2">›</span>
             <span className="text-neutral-300">{course.title}</span>
           </nav>
-          <h2 className="text-xl font-semibold text-neutral-200 mb-4">Related courses</h2>
-          <div className="grid gap-4 sm:grid-cols-3">
-            {related.map((r) => (
-              <Link
-                key={r.id}
-                href={`/courses/${r.id}`}
-                className="block p-4 bg-neutral-900 border border-neutral-800 rounded-xl hover:border-emerald-700 transition-colors"
-              >
-                <p className="font-medium text-neutral-100">{r.title}</p>
-                <p className="text-sm text-neutral-400 mt-1 line-clamp-2">
-                  {(r.description || '').slice(0, 90)}
-                </p>
-              </Link>
-            ))}
-          </div>
+          {/* The client course page renders its heading only after JS loads —
+              this server-rendered h1 keeps a crawlable heading on the page. */}
+          <h1 className="sr-only">{course.title}</h1>
+          {lessons.length > 0 ? (
+            <details className="mb-8 border border-neutral-800 rounded-xl bg-neutral-900/50">
+              <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-neutral-200 select-none">
+                All lessons in this course ({lessons.length})
+              </summary>
+              <ul className="px-4 pb-4 grid gap-2 sm:grid-cols-2">
+                {lessons.map((l) => (
+                  <li key={l.id}>
+                    <Link
+                      href={`/learn/${slugForLesson(l.title, l.id)}`}
+                      className="text-sm text-emerald-400 hover:underline"
+                    >
+                      {l.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ) : null}
+          {related.length > 0 ? (
+            <>
+              <h2 className="text-xl font-semibold text-neutral-200 mb-4">Related courses</h2>
+              <div className="grid gap-4 sm:grid-cols-3">
+                {related.map((r) => (
+                  <Link
+                    key={r.id}
+                    href={`/courses/${r.id}`}
+                    className="block p-4 bg-neutral-900 border border-neutral-800 rounded-xl hover:border-emerald-700 transition-colors"
+                  >
+                    <p className="font-medium text-neutral-100">{r.title}</p>
+                    <p className="text-sm text-neutral-400 mt-1 line-clamp-2">
+                      {(r.description || '').slice(0, 90)}
+                    </p>
+                  </Link>
+                ))}
+              </div>
+            </>
+          ) : null}
         </section>
       ) : null}
     </>
