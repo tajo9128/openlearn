@@ -34,6 +34,7 @@ export const metadata: Metadata = {
     type: 'website',
     url: 'https://learn.biodockify.com/b-pharmacy-python-notes',
     siteName: 'BioDockify Learn',
+    images: [{ url: 'https://learn.biodockify.com/logo-horizontal.png', width: 1000, height: 320, alt: 'BioDockify Learn' }],
   },
   twitter: {
     card: 'summary_large_image',

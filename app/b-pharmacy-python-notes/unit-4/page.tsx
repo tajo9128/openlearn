@@ -7,6 +7,7 @@ export const metadata = {
   alternates: { canonical: 'https://learn.biodockify.com/b-pharmacy-python-notes/unit-4' },
   openGraph: {
     title: 'Unit 4 Python Notes B Pharmacy PDF — BP-101T',
+    images: [{ url: 'https://learn.biodockify.com/logo-horizontal.png', width: 1000, height: 320, alt: 'BioDockify Learn' }],
     description: 'Free BP-101T Unit 4 notes PDF — file handling, exceptions and libraries. PCI syllabus included.',
   },
 };

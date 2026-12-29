@@ -105,6 +105,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
       url: `${BASE}/courses/${course.id}`,
       siteName: 'BioDockify Learn',
       type: 'website',
+      images: [{ url: `${BASE}/logo-horizontal.png`, width: 1000, height: 320, alt: 'BioDockify Learn' }],
     },
     twitter: { card: 'summary_large_image', title, description },
     other: { robots: 'index, follow' },

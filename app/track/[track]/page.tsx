@@ -86,7 +86,12 @@ export async function generateMetadata({ params }: { params: Promise<{ track: st
     title,
     description,
     alternates: { canonical: `${BASE}/track/${track}` },
-    openGraph: { title, description, url: `${BASE}/track/${track}` },
+    openGraph: {
+      title,
+      description,
+      url: `${BASE}/track/${track}`,
+      images: [{ url: `${BASE}/logo-horizontal.png`, width: 1000, height: 320, alt: 'BioDockify Learn' }],
+    },
   };
 }
 

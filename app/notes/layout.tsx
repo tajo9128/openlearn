@@ -5,7 +5,10 @@ export const metadata: Metadata = {
   description:
     'Read Python for Pharmaceutical Sciences notes (BP-101T) unit-wise — all 5 units free with downloadable PDFs, PCI syllabus aligned. By Dr. Tajuddin.',
   alternates: { canonical: 'https://learn.biodockify.com/notes' },
-  openGraph: { url: 'https://learn.biodockify.com/notes' },
+  openGraph: {
+    url: 'https://learn.biodockify.com/notes',
+    images: [{ url: 'https://learn.biodockify.com/logo-horizontal.png', width: 1000, height: 320, alt: 'BioDockify Learn' }],
+  },
 };
 
 export default function NotesLayout({ children }: { children: React.ReactNode }) {

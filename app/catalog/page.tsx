@@ -19,7 +19,10 @@ export const metadata: Metadata = {
   description:
     'Browse every free course: Python, data science, AI/ML, LLM engineering, pharmacology, drug discovery, bioinformatics and healthcare AI, with certificates.',
   alternates: { canonical: `${BASE}/catalog` },
-  openGraph: { url: `${BASE}/catalog` },
+  openGraph: {
+    url: `${BASE}/catalog`,
+    images: [{ url: `${BASE}/logo-horizontal.png`, width: 1000, height: 320, alt: 'BioDockify Learn' }],
+  },
 };
 
 async function allCourses(): Promise<CourseRow[]> {

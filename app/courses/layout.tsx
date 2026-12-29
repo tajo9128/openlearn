@@ -21,6 +21,14 @@ export const metadata: Metadata = {
       '21 free courses: Python for pharmacy, molecular docking, drug discovery, pharmacology, AI. Interactive video lessons with certificates.',
     url: 'https://learn.biodockify.com/courses',
     type: 'website',
+    images: [
+      {
+        url: 'https://learn.biodockify.com/logo-horizontal.png',
+        width: 1000,
+        height: 320,
+        alt: 'BioDockify Learn',
+      },
+    ],
   },
 };
 

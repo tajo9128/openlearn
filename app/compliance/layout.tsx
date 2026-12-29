@@ -5,7 +5,10 @@ export const metadata: Metadata = {
   description:
     'How BioDockify Learn courses align with pharma curriculum standards — course overviews, syllabus coverage and quality checks for each of the free courses.',
   alternates: { canonical: 'https://learn.biodockify.com/compliance' },
-  openGraph: { url: 'https://learn.biodockify.com/compliance' },
+  openGraph: {
+    url: 'https://learn.biodockify.com/compliance',
+    images: [{ url: 'https://learn.biodockify.com/logo-horizontal.png', width: 1000, height: 320, alt: 'BioDockify Learn' }],
+  },
 };
 
 export default function ComplianceLayout({ children }: { children: React.ReactNode }) {

@@ -5,7 +5,10 @@ export const metadata: Metadata = {
   description:
     'Join or create learning cohorts on BioDockify Learn: study groups for pharmacy students working through Python, drug discovery and AI courses together.',
   alternates: { canonical: 'https://learn.biodockify.com/cohorts' },
-  openGraph: { url: 'https://learn.biodockify.com/cohorts' },
+  openGraph: {
+    url: 'https://learn.biodockify.com/cohorts',
+    images: [{ url: 'https://learn.biodockify.com/logo-horizontal.png', width: 1000, height: 320, alt: 'BioDockify Learn' }],
+  },
 };
 
 export default function CohortsLayout({ children }: { children: React.ReactNode }) {
